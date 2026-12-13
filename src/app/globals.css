@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Audit-workpaper palette: cool grey-green paper, carbon ink, one blue for
+  interaction. Green / amber / red are reserved for verdicts only.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: #f1f2ee;
+  --sheet: #fafaf7;
+  --sunk: #e6e8e2;
+  --ink: #151918;
+  --ink-2: #444d4a;
+  --ink-3: #626a66;
+  --rule: #d0d4cd;
+  --strong: #9aa19b;
+  --accent: #2a45c8;
+  --ok: #1b6b44;
+  --warn: #8a5a00;
+  --bad: #a32f29;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0f1211;
+  --sheet: #151918;
+  --sunk: #0b0e0d;
+  --ink: #e7eae5;
+  --ink-2: #a8b0ab;
+  --ink-3: #868e89;
+  --rule: #252b29;
+  --strong: #424a47;
+  --accent: #93a6ff;
+  --ok: #5fc58f;
+  --warn: #e0b04a;
+  --bad: #f08a82;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-strong: var(--strong);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-public), system-ui, sans-serif;
+  --font-mono: var(--font-spline), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-public), system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

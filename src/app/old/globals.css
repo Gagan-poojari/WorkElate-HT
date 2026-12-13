@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f5f4f0;
+  --foreground: #121316;
+  --muted: #5e626e;
+  --accent: #4f46e5;
+  --neo-shadow-dark: rgba(18, 19, 22, 0.08);
+  --neo-shadow-light: rgba(255, 255, 255, 0.96);
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(18, 19, 22, 0.08);
+  --glass-inner: rgba(255, 255, 255, 0.92);
+}
+
+.dark {
+  --background: #090a0d;
+  --foreground: #f4f4f6;
+  --muted: #8b909e;
+  --accent: #818cf8;
+  --neo-shadow-dark: rgba(0, 0, 0, 0.72);
+  --neo-shadow-light: rgba(255, 255, 255, 0.04);
+  --glass-bg: rgba(20, 22, 28, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-inner: rgba(255, 255, 255, 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Editorial, ultra-subtle ambient depth for glass refraction */
+.ambient-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 14% 6%, rgba(79, 70, 229, 0.07) 0px, transparent 46%),
+    radial-gradient(at 86% 12%, rgba(217, 119, 6, 0.045) 0px, transparent 42%),
+    radial-gradient(at 50% 94%, rgba(5, 150, 105, 0.045) 0px, transparent 48%);
+}
+
+.dark .ambient-canvas {
+  background-image:
+    radial-gradient(at 15% 8%, rgba(129, 140, 248, 0.09) 0px, transparent 48%),
+    radial-gradient(at 85% 14%, rgba(52, 211, 153, 0.045) 0px, transparent 44%),
+    radial-gradient(at 50% 94%, rgba(99, 102, 241, 0.055) 0px, transparent 52%);
+}
+
+/* Harmonized Glassmorphism + Soft Neomorphic Elevation */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 14px 36px -14px var(--neo-shadow-dark),
+    -4px -4px 14px -4px var(--neo-shadow-light),
+    inset 0 1px 0 0 var(--glass-inner);
+}
+
+.glass-header {
+  background: rgba(245, 244, 240, 0.8);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-bottom: 1px solid rgba(18, 19, 22, 0.08);
+  box-shadow: 0 4px 24px -10px rgba(18, 19, 22, 0.06);
+}
+
+.dark .glass-header {
+  background: rgba(9, 10, 13, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 28px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Neomorphic Recessed Well (inputs, segmented tracks, code wells) */
+.neo-inset {
+  background: rgba(230, 228, 221, 0.58);
+  box-shadow:
+    inset 2px 2px 6px rgba(18, 19, 22, 0.07),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(18, 19, 22, 0.05);
+}
+
+.dark .neo-inset {
+  background: rgba(5, 6, 8, 0.72);
+  box-shadow:
+    inset 2px 2px 7px rgba(0, 0, 0, 0.75),
+    inset -1px -1px 4px rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Neomorphic Tactile Pill / Button */
+.neo-pill {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(245, 244, 240, 0.9));
+  box-shadow:
+    0 4px 12px -2px rgba(18, 19, 22, 0.09),
+    -2px -2px 6px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(18, 19, 22, 0.07);
+}
+
+.dark .neo-pill {
+  background: linear-gradient(145deg, rgba(30, 33, 42, 0.94), rgba(18, 20, 26, 0.94));
+  box-shadow:
+    0 6px 16px -4px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
