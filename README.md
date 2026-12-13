@@ -4,7 +4,7 @@ An interactive audit dashboard for reviewing fleet/vendor renewal decisions. Ins
 
 ---
 
-## Why This Exists (In Simple Terms)
+## Why This Exists
 
 When a renewal deadline approaches, important details are spread across emails, chat threads, PDFs/documents, sign-offs, and task handoffs. A regular AI search can easily get tricked by:
 - **Old or replaced quotes** that look valid on the surface
